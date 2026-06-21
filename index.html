@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Comics HUB - Anime Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+    
+<style>
+    .hero-image-section {
+        min-height: 85vh;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 900;
+        font-size: 4.5rem;
+        background: linear-gradient(45deg, #FFD700, #FFA500, #87CEEB, #FFD700);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 4s ease-in-out infinite;
+        text-shadow: 0 0 50px rgba(255,215,0,0.5);
+        margin-bottom: 2rem;
+    }
+
+    @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    .hero-subtitle {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.8rem;
+        color: #FFFFFF;
+        margin-bottom: 3rem;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .universe-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .universe-holder {
+        position: relative;
+        height: 500px;
+        border-radius: 30px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .universe-holder:hover {
+        transform: scale(1.05) translateY(-10px);
+        box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    }
+
+    .universe-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .universe-holder:hover .universe-image {
+        transform: scale(1.1);
+    }
+
+    .universe-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .universe-icon {
+        font-size: 5rem;
+        margin-bottom: 1rem;
+        animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+    }
+
+    .universe-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 900;
+        font-size: 3rem;
+        color: #FFD700;
+        text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+        margin-bottom: 0.5rem;
+    }
+
+    .universe-description {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.2rem;
+        color: #FFFFFF;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        margin-bottom: 2rem;
+    }
+
+    .universe-btn {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border: 3px solid #FFD700;
+        color: #FFD700;
+        padding: 15px 40px;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .universe-btn:hover {
+        background: #FFD700;
+        color: #000;
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+    }
+
+    .stats-section {
+        padding: 4rem 0;
+        background: linear-gradient(135deg, #0f0f23, #1a1a2e);
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .stat-box {
+        text-align: center;
+        padding: 2rem;
+        background: linear-gradient(145deg, rgba(15,15,35,0.8), rgba(26,26,46,0.8));
+        border: 2px solid rgba(255,215,0,0.3);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .stat-box:hover {
+        border-color: #FFD700;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+    }
+
+    .stat-number {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 900;
+        font-size: 3rem;
+        color: #FFD700;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-family: 'Inter', sans-serif;
+        color: #FFFFFF;
+        font-size: 1.1rem;
+    }
+
+    .recent-comics-section {
+        padding: 4rem 0;
+    }
+
+    .section-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 900;
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 3rem;
+        background: linear-gradient(45deg, #FFD700, #87CEEB);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .comics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .comic-tile {
+        position: relative;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .comic-tile:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    }
+
+    .comic-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .comic-tile:hover img {
+        transform: scale(1.1);
+    }
+
+    .comic-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        padding: 2rem;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .comic-tile:hover .comic-overlay {
+        transform: translateY(0);
+    }
+
+    .comic-title {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        color: #FFD700;
+        margin-bottom: 0.5rem;
+    }
+
+    .comic-info {
+        font-family: 'Inter', sans-serif;
+        color: #FFFFFF;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .universe-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+        }
+
+        .universe-title {
+            font-size: 2rem;
+        }
+
+        .comics-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg anime-navbar">
+        <div class="container">
+            <a class="navbar-brand anime-brand" href="index.html">
+                <i class="fas fa-star"></i> Comics HUB
+                <span class="anime-subtitle">Anime Edition</span>
+            </a>
+            <button class="navbar-toggler anime-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="anime-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link anime-nav-link" href="index.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link anime-nav-link" href="marvel.html">
+                            <i class="fas fa-bolt"></i> Marvel
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link anime-nav-link" href="dc.html">
+                            <i class="fas fa-shield-alt"></i> DC
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link anime-nav-link" href="about.html">
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link anime-nav-link" href="contact.html">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        
+<div class="hero-image-section" style="background: linear-gradient(135deg, rgba(15,15,35,0.8), rgba(26,26,46,0.8)), url('/media/comics/heroimage.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="hero-title">Comics HUB</h1>
+                <p class="hero-subtitle">Experience the Ultimate Comic Universe in Anime Style</p>
+                        <div class="anime-sparkles">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                
+<div class="container my-5">
+    <div class="universe-grid">
+        <!-- Marvel Universe -->
+        <div class="universe-holder marvel-universe">
+            
+            <img src="/media/comics/spiderman2.jpg" class="universe-image" alt="Marvel Universe" onerror="this.src='https://via.placeholder.com/800x500/8B0000/FFD700?text=Marvel+Universe'">
+            
+            <div class="universe-overlay">
+                <i class="fas fa-bolt universe-icon" style="color: #FFD700;"></i>
+                <h2 class="universe-title">MARVEL</h2>
+                <p class="universe-description">3 Comics Available</p>
+                <a href="marvel.html" class="universe-btn">Explore Marvel</a>
+                        </div>
+                    </div>
+                    
+        <!-- DC Universe -->
+        <div class="universe-holder dc-universe">
+            
+            <img src="/media/comics/Superman_0002.webp" class="universe-image" alt="DC Universe" onerror="this.src='https://via.placeholder.com/800x500/000080/FFFFFF?text=DC+Universe'">
+            
+            <div class="universe-overlay">
+                <i class="fas fa-shield-alt universe-icon" style="color: #FFFFFF;"></i>
+                <h2 class="universe-title" style="color: #FFFFFF;">DC</h2>
+                <p class="universe-description">1 Comics Available</p>
+                <a href="dc.html" class="universe-btn" style="border-color: #FFFFFF; color: #FFFFFF;">Explore DC</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<div class="stats-section">
+    <div class="container">
+        <h2 class="section-title">Our Collection</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Total Comics</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Marvel Comics</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">1</div>
+                <div class="stat-label">DC Comics</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="recent-comics-section">
+    <div class="container">
+        <h2 class="section-title">Recent Comics</h2>
+        <div class="comics-grid">
+            
+            <div class="comic-tile">
+                
+                <img src="/media/comics/spiderman2.jpg" alt="Spiderman 2">
+                
+                <div class="comic-overlay">
+                    <h3 class="comic-title">Spiderman 2</h3>
+                    <p class="comic-info">Marvel • Oct 28, 2025</p>
+                        </div>
+                    </div>
+            
+            <div class="comic-tile">
+                
+                <img src="/media/comics/Superman_0002.webp" alt="Superman">
+                
+                <div class="comic-overlay">
+                    <h3 class="comic-title">Superman</h3>
+                    <p class="comic-info">DC • Oct 28, 2025</p>
+                        </div>
+                    </div>
+            
+            <div class="comic-tile">
+                
+                <img src="/media/comics/img1.wallspic.com-groot-baby_groot-android-superhero-marvel_comics-1080x1920.jpg" alt="Groot">
+                
+                <div class="comic-overlay">
+                    <h3 class="comic-title">Groot</h3>
+                    <p class="comic-info">Marvel • Oct 28, 2025</p>
+                        </div>
+                    </div>
+            
+            <div class="comic-tile">
+                
+                <img src="/media/comics/img1.wallspic.com-spiderman_beyond_5k-1080x1920.jpg" alt="SpiderMan">
+                
+                <div class="comic-overlay">
+                    <h3 class="comic-title">SpiderMan</h3>
+                    <p class="comic-info">Marvel • Oct 28, 2025</p>
+                        </div>
+                    </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+
+    </main>
+
+    <footer class="anime-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <div class="anime-footer-content">
+                        <i class="fas fa-heart anime-heart"></i>
+                        <p class="anime-footer-text">
+                            &copy; 2024 Comics HUB - Anime Edition
+                        </p>
+                        <div class="anime-footer-particles"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    
+</body>
+</html>
+
